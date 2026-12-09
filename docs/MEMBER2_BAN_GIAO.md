@@ -148,6 +148,8 @@ Quá trình tìm kiếm siêu tham số tự động bằng Optuna trên GPU (`2
 
 * `docs/MEMBER2_BAN_GIAO.md`: Tài liệu tổng kết phương pháp, kết quả thực nghiệm và kiến trúc Non-DL.
 
+* `notebooks/02_notebooks` : 2 notebook tunning catboot và chạy các nhánh non-DL
+
 ### 7.2. Chạy huấn luyện / Nạp Checkpoint tái lập kết quả
 
 ```powershell
