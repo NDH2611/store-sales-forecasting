@@ -1,0 +1,19 @@
+{
+  "branch": "xgb_full_v4",
+  "description": "Global min_lag=16 XGBoost CUDA v4 (132 features incl. Croston + Store 18/25/52 fix + 2 seeds!)",
+  "history_start": "2015-01-01",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "n_estimators": 2800,
+  "seeds": [42, 2024],
+  "params": {
+    "learning_rate": 0.03,
+    "max_depth": 7,
+    "min_child_weight": 30,
+    "subsample": 0.8,
+    "colsample_bytree": 0.72,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0
+  }
+}

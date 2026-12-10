@@ -1,0 +1,25 @@
+{
+  "branch": "hurdle_v4",
+  "oof_rmsle": 0.38108304142951965,
+  "folds": [
+    {
+      "fold": 1,
+      "rmsle": 0.38068342987266846
+    },
+    {
+      "fold": 2,
+      "rmsle": 0.3695042289344548
+    },
+    {
+      "fold": 3,
+      "rmsle": 0.3889987949132655
+    },
+    {
+      "fold": 4,
+      "rmsle": 0.3848684911227984
+    }
+  ],
+  "use_gpu": true,
+  "has_catboost": true,
+  "elapsed_sec": 2273.2
+}

@@ -1,0 +1,33 @@
+{
+  "branches": [
+    "cb_direct_horizon",
+    "cb_exact16",
+    "cb_exact16_2017",
+    "cb_exact16_v3",
+    "cb_full",
+    "cb_full_v4",
+    "cb_full_v4_long",
+    "dl_cross_store_v2",
+    "dl_tabular_v4",
+    "hurdle_v4",
+    "lgb_direct_horizon",
+    "lgb_exact16_v3",
+    "lgb_full",
+    "lgb_full_v4",
+    "lgb_wow_cluster",
+    "res_multi_4fold",
+    "xgb_exact16",
+    "xgb_exact16_2017",
+    "xgb_exact16_v3",
+    "xgb_exact16_v3_huber",
+    "xgb_exact16_v3_res",
+    "xgb_exact16_v5_yoyres",
+    "xgb_full",
+    "xgb_full_v4"
+  ],
+  "level1_lofo_rmsle": 0.37759,
+  "level2_lofo_rmsle": 0.37721,
+  "optimal_w_level2": 0.8,
+  "final_lofo_rmsle": 0.37718,
+  "median_iter": 30
+}

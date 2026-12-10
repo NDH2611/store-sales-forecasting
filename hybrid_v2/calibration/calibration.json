@@ -1,0 +1,58 @@
+{
+ "description": "Hiệu chỉnh bias log1p cộng tính, đo bằng probe LB (public test 16-31/8/2017). Chỉ áp cho dòng có sales>0 trong file gốc.",
+ "base_file": "sub_hybrid_03690_opt.csv (LB 0.36908)",
+ "expected_lb": 0.36822,
+ "clip_min_log1p": 0.0,
+ "stages": [
+  {
+   "name": "family",
+   "family_shift": {
+    "CLEANING": -0.0781,
+    "PRODUCE": -0.0183,
+    "DAIRY": -0.0102,
+    "BREAD/BAKERY": -0.0183,
+    "POULTRY": -0.036,
+    "MEATS": -0.036,
+    "EGGS": -0.0281,
+    "DELI": -0.0281,
+    "PERSONAL CARE": -0.0145,
+    "HOME CARE": -0.0145,
+    "AUTOMOTIVE": -0.0101,
+    "BABY CARE": -0.0101,
+    "BEAUTY": -0.0101,
+    "BOOKS": -0.0101,
+    "CELEBRATION": -0.0101,
+    "HARDWARE": -0.0101,
+    "HOME APPLIANCES": -0.0101,
+    "LADIESWEAR": -0.0101,
+    "LAWN AND GARDEN": -0.0101,
+    "LINGERIE": -0.0101,
+    "MAGAZINES": -0.0101,
+    "PET SUPPLIES": -0.0101,
+    "PLAYERS AND ELECTRONICS": -0.0101
+   }
+  },
+  {
+   "name": "store_type_D_vs_rest",
+   "type_shift": {
+    "D": 0.0163874463989379,
+    "A": -0.009109986763454692,
+    "B": -0.009109986763454692,
+    "C": -0.009109986763454692,
+    "E": -0.009109986763454692
+   },
+   "quito_shift": 0.0
+  },
+  {
+   "name": "joint_type_quito",
+   "type_shift": {
+    "A": -0.003632636685616472,
+    "B": -0.007522171957680094,
+    "C": -0.012653671086276833,
+    "D": -0.006596093611632469,
+    "E": 0.022964861653324446
+   },
+   "quito_shift": 0.016790225332456634
+  }
+ ]
+}

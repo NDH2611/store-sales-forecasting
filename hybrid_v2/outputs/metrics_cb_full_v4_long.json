@@ -1,0 +1,25 @@
+{
+  "branch": "cb_full_v4_long",
+  "oof_rmsle": 0.38467273116111755,
+  "folds": [
+    {
+      "fold": 1,
+      "rmsle": 0.38400982295628067
+    },
+    {
+      "fold": 2,
+      "rmsle": 0.37441403547362123
+    },
+    {
+      "fold": 3,
+      "rmsle": 0.3907272869005064
+    },
+    {
+      "fold": 4,
+      "rmsle": 0.389326498144425
+    }
+  ],
+  "median_best_iter": 1908,
+  "use_gpu": true,
+  "elapsed_sec": 7295.4
+}

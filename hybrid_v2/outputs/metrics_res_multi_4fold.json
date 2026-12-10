@@ -1,0 +1,25 @@
+{
+  "branch": "res_multi_4fold",
+  "oof_rmsle": 0.3860320746898651,
+  "folds": [
+    {
+      "fold": 1,
+      "rmsle": 0.38312268350514594
+    },
+    {
+      "fold": 2,
+      "rmsle": 0.370966528386816
+    },
+    {
+      "fold": 3,
+      "rmsle": 0.3922551540564074
+    },
+    {
+      "fold": 4,
+      "rmsle": 0.3972653911336106
+    }
+  ],
+  "median_best_iter": 936,
+  "use_gpu": false,
+  "elapsed_sec": 17113.5
+}

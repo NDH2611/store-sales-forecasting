@@ -1,0 +1,14 @@
+{
+  "branch": "cb_full",
+  "description": "CatBoost 4-Fold Oblivious Trees with high-cardinality categoricals (store_family, cluster_fam_dow)",
+  "min_lag": 16,
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.60,
+  "seeds": [42],
+  "iterations": 3000,
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 6.0
+  }
+}

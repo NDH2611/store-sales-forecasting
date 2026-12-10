@@ -20,6 +20,7 @@ where = ["src"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+extend-exclude = ["hybrid_v2/lb_calibration", "*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]

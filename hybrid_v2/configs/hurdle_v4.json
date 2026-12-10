@@ -1,0 +1,39 @@
+{
+  "branch": "hurdle_v4",
+  "description": "2-Stage Zero-Inflated Hurdle Model (P(sales>0) * E[y|sales>0]) via LGBM + CatBoost GPU on 132 v4 Croston features!",
+  "min_lag": 16,
+  "history_start": "2015-01-01",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "cb_weight": 0.50,
+  "clf_n_estimators": 1800,
+  "reg_n_estimators": 2600,
+  "clf_cb_iterations": 1800,
+  "reg_cb_iterations": 2800,
+  "clf_lgb_params": {
+    "learning_rate": 0.04,
+    "num_leaves": 63,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.75,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0
+  },
+  "reg_lgb_params": {
+    "learning_rate": 0.035,
+    "num_leaves": 95,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.72,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0
+  },
+  "cb_params": {
+    "depth": 7,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 6.0
+  }
+}

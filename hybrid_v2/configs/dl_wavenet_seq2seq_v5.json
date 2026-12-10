@@ -1,0 +1,17 @@
+{
+  "branch": "dl_wavenet_seq2seq_v5",
+  "description": "Multi-Horizon 3D Gated Dilated 1D-CNN (WaveNet) + 16-Day Self-Attention Seq2Seq with Exact MSE Loss & YoY jump curve",
+  "lookback": 84,
+  "train_days": 540,
+  "stride": 3,
+  "half_life_days": 220.0,
+  "full_bag_blend": 0.80,
+  "d_model": 128,
+  "dropout": 0.15,
+  "epochs": 16,
+  "batch_size": 1024,
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "oof_seeds": [42, 2024],
+  "final_seeds": [42, 102, 202]
+}

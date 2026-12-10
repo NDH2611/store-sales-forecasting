@@ -1,0 +1,12 @@
+{
+  "nondl_only": {
+    "branches": [
+      "lgb_exact16_v6_4yr_yoyres"
+    ],
+    "mode": "global",
+    "global_weights": {
+      "lgb_exact16_v6_4yr_yoyres": 1.0
+    },
+    "lofo_rmsle": 0.37891
+  }
+}

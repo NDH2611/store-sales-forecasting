@@ -1,0 +1,27 @@
+{
+  "branch": "dl_dcn_exact16_4yr",
+  "arch": "dcn_v2",
+  "description": "FINAL CHAMPION #2: Exact-16 4-YEAR (2014-2017) DCN-v2 Cross-Network, drop_year=True (eliminates +32 sales/day trend drift & fixes h=1/h=4 blind spots!), Exact MSE + FP16 AMP",
+  "is_residual": false,
+  "drop_year": true,
+  "history_start": "2013-01-01",
+  "keep_from": "2014-01-01",
+  "half_life_days": 300.0,
+  "full_bag_blend": 0.85,
+  "width": 320,
+  "n_blocks": 4,
+  "n_cross": 4,
+  "cross_rank": 64,
+  "dropout": 0.15,
+  "epochs": 9,
+  "batch_size": 8192,
+  "learning_rate": 0.0022,
+  "weight_decay": 0.0001,
+  "seeds": [42, 2024],
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ]
+}

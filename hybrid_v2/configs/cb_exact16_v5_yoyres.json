@@ -1,0 +1,23 @@
+{
+  "branch": "cb_exact16_v5_yoyres",
+  "description": "Exact-16 Short-Anchor Residual CatBoost GPU v5 (predicts y - ewm_hl7 with 1y+2y state-family YoY seasonal jumps — extrapolates cleanly above 2017 highs!)",
+  "is_residual": true,
+  "residual_col": "ewm_hl7",
+  "history_start": "2014-01-01",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ],
+  "iterations": 2400,
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 6.0,
+    "max_ctr_complexity": 2
+  }
+}
