@@ -2,13 +2,14 @@
 import numpy as np
 import pandas as pd
 
-from .features import origin_dates, window
+from .features import origin_dates
 from .lstm_features import (
     append_future_holiday,
     append_future_payday,
     append_future_rich_lags,
     compute_log_anchor,
     load_holiday_matrix,
+    lstm_base_window,
     zero_sales_mask,
 )
 
@@ -30,7 +31,7 @@ def _grid_permutation(panel):
 def _build_token_features(panel, origin, lookback, horizon, config, holiday_matrix=None):
     """Build compact leak-free per-series token features (n_groups, feat_dim), target, anchor."""
     cfg = config["lstm"]
-    hist, future, target = window(panel, origin, lookback, horizon)
+    hist, future, target = lstm_base_window(panel, origin, lookback, horizon)
     if holiday_matrix is not None:
         future = append_future_holiday(panel, origin, horizon, future, holiday_matrix)
     if bool(cfg.get("use_payday", True)):

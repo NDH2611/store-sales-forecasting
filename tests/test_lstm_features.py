@@ -1,3 +1,4 @@
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,7 +7,6 @@ import numpy as np
 import pandas as pd
 
 from store_sales.data import load_panel
-from store_sales.features import window
 from store_sales.lstm import _overlaps_earthquake, fit_lstm, make_lstm
 from store_sales.lstm_features import (
     HOLIDAY_LSTM_COLUMNS,
@@ -25,10 +25,13 @@ from store_sales.lstm_features import (
     load_holiday_matrix,
     load_oil_stats,
     load_transactions_matrix,
+    lstm_base_window,
     merge_holiday_features,
     zero_sales_mask,
 )
 from store_sales.preprocessing import build_holiday_features
+
+HAS_TORCH = importlib.util.find_spec("torch") is not None
 
 
 def make_fixture_with_holidays(directory):
@@ -87,7 +90,7 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.base_config = {
             "seed": 42,
             "horizon": 16,
-            "lookback": 28,
+            "lookback": 56,
             "train_days": 90,
             "stride": 16,
             "feature_set": "full",
@@ -146,7 +149,7 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(matrix.shape, (len(self.panel.dates), len(self.panel.groups), 2))
         self.assertEqual(matrix.dtype, np.float32)
 
-        _, future, _ = window(self.panel, self.cutoff, 28, 16)
+        _, future, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
         self.assertEqual(future.shape, (len(self.panel.groups), 16, 6))
 
         future_hol = append_future_holiday(self.panel, self.cutoff, 16, future, matrix)
@@ -169,6 +172,7 @@ class LstmHolidayFeatureTests(unittest.TestCase):
             np.zeros((len(self.panel.groups), 2), dtype=np.float32),
         )
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_lstm_input_dim_and_fit_with_and_without_holiday(self):
         cfg_no_hol = {**self.base_config, "lstm": {**self.base_config["lstm"], "use_holiday": False}}
         cfg_hol = {**self.base_config, "lstm": {**self.base_config["lstm"], "use_holiday": True}}
@@ -191,14 +195,15 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertTrue(np.isfinite(pred1).all() and (pred1 >= 0).all())
         self.assertTrue(np.isfinite(pred2).all() and (pred2 >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_oil_and_anchor_are_leak_free_and_upgraded_lstm_fits(self):
         oil_df, mean1, std1 = load_oil_stats(self.path, self.cutoff)
-        hist, _, _ = window(self.panel, self.cutoff, 28, 16)
-        hist_oil1 = append_history_oil(self.panel, self.cutoff, 28, hist, oil_df, mean1, std1)
-        anchor1 = compute_log_anchor(self.panel, self.cutoff, 28, 16)
-        hist_dow = append_history_dow(self.panel, self.cutoff, 28, hist)
-        self.assertEqual(hist_oil1.shape, (len(self.panel.groups), 28, 5))
-        self.assertEqual(hist_dow.shape, (len(self.panel.groups), 28, 5))
+        hist, _, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
+        hist_oil1 = append_history_oil(self.panel, self.cutoff, 56, hist, oil_df, mean1, std1)
+        anchor1 = compute_log_anchor(self.panel, self.cutoff, 56, 16)
+        hist_dow = append_history_dow(self.panel, self.cutoff, 56, hist)
+        self.assertEqual(hist_oil1.shape, (len(self.panel.groups), 56, 5))
+        self.assertEqual(hist_dow.shape, (len(self.panel.groups), 56, 5))
         self.assertEqual(anchor1.shape, (len(self.panel.groups), 16))
 
         # Mutate future oil (> cutoff) and future sales (> cutoff)
@@ -208,11 +213,11 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         oil_df2, mean2, std2 = load_oil_stats(self.path, self.cutoff)
         self.assertAlmostEqual(mean1, mean2)
         self.assertAlmostEqual(std1, std2)
-        hist_oil2 = append_history_oil(self.panel, self.cutoff, 28, hist, oil_df2, mean2, std2)
+        hist_oil2 = append_history_oil(self.panel, self.cutoff, 56, hist, oil_df2, mean2, std2)
         np.testing.assert_array_equal(hist_oil1, hist_oil2)
 
         self.panel.sales[self.panel.position(self.cutoff) + 1 :] = 999999.0
-        anchor2 = compute_log_anchor(self.panel, self.cutoff, 28, 16)
+        anchor2 = compute_log_anchor(self.panel, self.cutoff, 56, 16)
         np.testing.assert_array_equal(anchor1, anchor2)
 
         # Fit full upgraded LSTM config
@@ -238,11 +243,12 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_up.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_up).all() and (pred_up >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_payday_zero_mask_and_multiseed_ensemble(self):
-        hist, future, _ = window(self.panel, self.cutoff, 28, 16)
-        hist_pd = append_history_payday(self.panel, self.cutoff, 28, hist)
+        hist, future, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
+        hist_pd = append_history_payday(self.panel, self.cutoff, 56, hist)
         future_pd = append_future_payday(self.panel, self.cutoff, 16, future)
-        self.assertEqual(hist_pd.shape, (len(self.panel.groups), 28, 5))
+        self.assertEqual(hist_pd.shape, (len(self.panel.groups), 56, 5))
         self.assertEqual(future_pd.shape, (len(self.panel.groups), 16, 8))
 
         # Cutoff is 2016-04-30 (month-end -> is_payday=1 at last hist step)
@@ -292,10 +298,11 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertIn("seed", lc.columns)
         self.assertEqual(len(lc), 4)
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_v4_history_doy_decay_anchor_earthquake_and_recency_weights(self):
-        hist, _, _ = window(self.panel, self.cutoff, 28, 16)
-        hist_doy = append_history_doy(self.panel, self.cutoff, 28, hist)
-        self.assertEqual(hist_doy.shape, (len(self.panel.groups), 28, 5))
+        hist, _, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
+        hist_doy = append_history_doy(self.panel, self.cutoff, 56, hist)
+        self.assertEqual(hist_doy.shape, (len(self.panel.groups), 56, 5))
 
         # Earthquake overlap checks (2016-04-16..2016-05-15)
         self.assertTrue(_overlaps_earthquake(pd.Timestamp("2016-04-10"), 16))
@@ -307,8 +314,8 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         t = self.panel.position(self.cutoff)
         self.panel.sales[t - 27 : t - 6, 0] = 1.0
         self.panel.sales[t - 6 : t + 1, 0] = 100.0
-        a_equal = compute_log_anchor(self.panel, self.cutoff, 28, 16, decay=1.0)
-        a_decay = compute_log_anchor(self.panel, self.cutoff, 28, 16, decay=0.5)
+        a_equal = compute_log_anchor(self.panel, self.cutoff, 56, 16, decay=1.0)
+        a_decay = compute_log_anchor(self.panel, self.cutoff, 56, 16, decay=0.5)
         self.assertTrue((a_decay[0] > a_equal[0]).all())
 
         cfg_v4 = {
@@ -338,19 +345,20 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_v4.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_v4).all() and (pred_v4 >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_v5_seq2seq_transactions_and_group_means_are_leak_free(self):
         tx_bundle = load_transactions_matrix(self.path, self.panel)
         gm = compute_group_means_matrix(self.panel)
-        hist, _, _ = window(self.panel, self.cutoff, 28, 16)
-        hist_tx1 = append_history_transactions(self.panel, self.cutoff, 28, hist, tx_bundle)
-        hist_gm1 = append_history_group_means(self.panel, self.cutoff, 28, hist, gm)
-        self.assertEqual(hist_tx1.shape, (len(self.panel.groups), 28, 5))
-        self.assertEqual(hist_gm1.shape, (len(self.panel.groups), 28, 5))
+        hist, _, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
+        hist_tx1 = append_history_transactions(self.panel, self.cutoff, 56, hist, tx_bundle)
+        hist_gm1 = append_history_group_means(self.panel, self.cutoff, 56, hist, gm)
+        self.assertEqual(hist_tx1.shape, (len(self.panel.groups), 56, 5))
+        self.assertEqual(hist_gm1.shape, (len(self.panel.groups), 56, 5))
 
         # Mutate future sales (> cutoff) and verify group means in history <= cutoff are unchanged
         self.panel.sales[self.panel.position(self.cutoff) + 1 :] = 999999.0
         gm2 = compute_group_means_matrix(self.panel)
-        hist_gm2 = append_history_group_means(self.panel, self.cutoff, 28, hist, gm2)
+        hist_gm2 = append_history_group_means(self.panel, self.cutoff, 56, hist, gm2)
         np.testing.assert_array_equal(hist_gm1, hist_gm2)
 
         cfg_v5 = {
@@ -386,6 +394,7 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_v5.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_v5).all() and (pred_v5 >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_tcn_encoder_and_bidirectional_seq2seq(self):
         cfg_tcn = {
             **self.base_config,
@@ -437,8 +446,9 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_bi.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_bi).all() and (pred_bi >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_tide_and_lag364_leak_free(self):
-        _, future, _ = window(self.panel, self.cutoff, 28, 16)
+        _, future, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
         f_lag1 = append_future_lag364(self.panel, self.cutoff, 16, future)
         self.assertEqual(f_lag1.shape, (len(self.panel.groups), 16, 9))
         # Mutating future sales (> cutoff) must not affect lag364
@@ -480,13 +490,14 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_tide.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_tide).all() and (pred_tide >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_tft_gru_and_rich_lags_leak_free(self):
-        _, future, _ = window(self.panel, self.cutoff, 28, 16)
-        f_rich1 = append_future_rich_lags(self.panel, self.cutoff, 28, 16, future)
+        _, future, _ = lstm_base_window(self.panel, self.cutoff, 56, 16)
+        f_rich1 = append_future_rich_lags(self.panel, self.cutoff, 56, 16, future)
         self.assertEqual(f_rich1.shape, (len(self.panel.groups), 16, 18))
         # Mutating future sales (> cutoff) must not change rich lags
         self.panel.sales[self.panel.position(self.cutoff) + 1 :] = 999999.0
-        f_rich2 = append_future_rich_lags(self.panel, self.cutoff, 28, 16, future)
+        f_rich2 = append_future_rich_lags(self.panel, self.cutoff, 56, 16, future)
         np.testing.assert_array_equal(f_rich1, f_rich2)
 
         cfg_tft = {
@@ -523,6 +534,7 @@ class LstmHolidayFeatureTests(unittest.TestCase):
         self.assertEqual(pred_tft.shape, (len(self.panel.groups), 16))
         self.assertTrue(np.isfinite(pred_tft).all() and (pred_tft >= 0).all())
 
+    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_cross_family_and_cross_store_transformers(self):
         for mode in ("cross_family", "cross_store"):
             cfg_sp = {

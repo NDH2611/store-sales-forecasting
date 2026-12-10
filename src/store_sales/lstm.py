@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from .features import origin_dates, window
+from .features import origin_dates
 from .lstm_features import (
     HOLIDAY_LSTM_COLUMNS,
     append_future_holiday,
@@ -20,6 +20,7 @@ from .lstm_features import (
     load_holiday_matrix,
     load_oil_stats,
     load_transactions_matrix,
+    lstm_base_window,
     zero_sales_mask,
 )
 
@@ -302,7 +303,7 @@ def _build_window(
     holiday_matrix=None, oil_bundle=None, tx_bundle=None, group_means=None,
 ):
     cfg = config["lstm"]
-    hist, future, target = window(panel, origin, lookback, horizon)
+    hist, future, target = lstm_base_window(panel, origin, lookback, horizon)
     if oil_bundle is not None:
         oil_df, oil_mean, oil_std = oil_bundle
         hist = append_history_oil(panel, origin, lookback, hist, oil_df, oil_mean, oil_std)

@@ -4,9 +4,22 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .features import window
 from .preprocessing import build_holiday_features, build_oil_features
 
 HOLIDAY_LSTM_COLUMNS = ("is_holiday", "is_work_day")
+
+
+def lstm_base_window(panel, origin, lookback, horizon):
+    """Return (hist, future_6ch, target) using the 6 base LSTM future channels.
+
+    Compatible with both the original 6-channel window() and the expanded 11-channel
+    LightGBM window() where promo_now sits at channel index 8.
+    """
+    hist, future, target = window(panel, origin, lookback, horizon)
+    if future.shape[-1] == 11:
+        future = np.concatenate([future[:, :, :5], future[:, :, 8:9]], axis=-1).astype("float32")
+    return hist, future, target
 
 
 def merge_holiday_features(frame, holiday_features):

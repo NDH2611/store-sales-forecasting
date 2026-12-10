@@ -41,10 +41,10 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from store_sales.data import load_panel
-from store_sales.evaluate import prediction_frame, rmsle, score, submission
-from store_sales.lstm import _build_window, _extract_extra_static, make_lstm
-from store_sales.lstm_features import (
+from store_sales.data import load_panel  # noqa: E402
+from store_sales.evaluate import prediction_frame, rmsle, score, submission  # noqa: E402
+from store_sales.lstm import _build_window, _extract_extra_static, make_lstm  # noqa: E402
+from store_sales.lstm_features import (  # noqa: E402
     HOLIDAY_LSTM_COLUMNS,
     compute_group_means_matrix,
     load_holiday_matrix,

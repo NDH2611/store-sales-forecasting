@@ -1,0 +1,187 @@
+{
+  "champion_tag": "S4_Optuna_Trial_2",
+  "champion_stage": "Stage4_Optuna",
+  "champion_oof_rmsle_3fold": 0.387057,
+  "fold_breakdown": {
+    "fold1": 0.385721,
+    "fold2": 0.379141,
+    "fold3": 0.396119
+  },
+  "train_days": 540,
+  "final_lr": 0.025,
+  "final_iterations": 3465,
+  "n_seeds": 5,
+  "best_params": {
+    "iterations": 3465,
+    "learning_rate": 0.025,
+    "depth": 9,
+    "l2_leaf_reg": 10.185822566867643,
+    "random_strength": 2.9782540222861593,
+    "one_hot_max_size": 20,
+    "max_ctr_complexity": 4,
+    "loss_function": "RMSE",
+    "eval_metric": "RMSE",
+    "random_seed": 42,
+    "task_type": "GPU",
+    "allow_writing_files": false,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.703084777669569
+  },
+  "cat_features": [
+    "store_nbr_str",
+    "family",
+    "city",
+    "state",
+    "type",
+    "cluster_str",
+    "dow_str",
+    "month_str",
+    "store_family",
+    "city_family",
+    "fam_dow",
+    "cluster_fam_dow"
+  ],
+  "num_features": [
+    "day",
+    "dayofyear",
+    "is_weekend",
+    "is_payday",
+    "is_new_year",
+    "is_sierra_aug_school",
+    "is_nat_hol",
+    "nat_hol_lead1",
+    "nat_hol_lag1",
+    "is_reg_hol",
+    "is_loc_hol",
+    "dcoilwtico",
+    "oil_diff14",
+    "onpromotion",
+    "log_promo",
+    "promo_lag1",
+    "promo_lead1",
+    "promo_diff1",
+    "promo_rmean7",
+    "promo_rmean14",
+    "store_total_promo",
+    "fam_total_promo",
+    "y_lag_16",
+    "y_lag_21",
+    "y_lag_28",
+    "y_lag_35",
+    "y_lag_42",
+    "y_lag_364",
+    "rmean_7_16",
+    "rmean_14_16",
+    "rmean_28_16",
+    "rmed_28_16",
+    "rstd_28_16",
+    "trend_7_28",
+    "yoy_diff_28",
+    "trans_lag16",
+    "trans_rmean14_16"
+  ],
+  "top_25_features": [
+    {
+      "feature": "rmean_28_16",
+      "importance": 12.151977289899271
+    },
+    {
+      "feature": "rmean_7_16",
+      "importance": 12.138456884076543
+    },
+    {
+      "feature": "rmean_14_16",
+      "importance": 10.80763313645392
+    },
+    {
+      "feature": "y_lag_28",
+      "importance": 7.8693227146789795
+    },
+    {
+      "feature": "y_lag_21",
+      "importance": 7.41566410609996
+    },
+    {
+      "feature": "rmed_28_16",
+      "importance": 6.418640233744446
+    },
+    {
+      "feature": "y_lag_42",
+      "importance": 5.560476425180689
+    },
+    {
+      "feature": "y_lag_35",
+      "importance": 5.043224879729217
+    },
+    {
+      "feature": "trans_rmean14_16",
+      "importance": 3.437728495194657
+    },
+    {
+      "feature": "family",
+      "importance": 2.9422903879035256
+    },
+    {
+      "feature": "trans_lag16",
+      "importance": 2.816672884530165
+    },
+    {
+      "feature": "onpromotion",
+      "importance": 1.7960071978667163
+    },
+    {
+      "feature": "fam_dow",
+      "importance": 1.6262392861463235
+    },
+    {
+      "feature": "store_nbr_str",
+      "importance": 1.5419379450878856
+    },
+    {
+      "feature": "y_lag_364",
+      "importance": 1.511339800039606
+    },
+    {
+      "feature": "rstd_28_16",
+      "importance": 1.4425494014810625
+    },
+    {
+      "feature": "store_family",
+      "importance": 1.3593272780900019
+    },
+    {
+      "feature": "log_promo",
+      "importance": 1.2697349701623546
+    },
+    {
+      "feature": "yoy_diff_28",
+      "importance": 1.0472794831450787
+    },
+    {
+      "feature": "dayofyear",
+      "importance": 0.9901169013048241
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.9873005872866885
+    },
+    {
+      "feature": "month_str",
+      "importance": 0.8946142413360259
+    },
+    {
+      "feature": "day",
+      "importance": 0.8795570313524859
+    },
+    {
+      "feature": "fam_total_promo",
+      "importance": 0.698770137219348
+    },
+    {
+      "feature": "dcoilwtico",
+      "importance": 0.6909246115019066
+    }
+  ],
+  "total_experiments_run": 28,
+  "total_runtime_sec": 2831.0
+}
