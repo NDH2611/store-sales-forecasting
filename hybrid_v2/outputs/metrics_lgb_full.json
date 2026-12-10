@@ -1,0 +1,25 @@
+{
+  "branch": "lgb_full",
+  "oof_rmsle": 0.3874283730983734,
+  "folds": [
+    {
+      "fold": 1,
+      "rmsle": 0.3817144867270513
+    },
+    {
+      "fold": 2,
+      "rmsle": 0.3712377918817774
+    },
+    {
+      "fold": 3,
+      "rmsle": 0.396672330453722
+    },
+    {
+      "fold": 4,
+      "rmsle": 0.3994127860361554
+    }
+  ],
+  "median_best_iter": 634,
+  "use_gpu": false,
+  "elapsed_sec": 1693.6
+}

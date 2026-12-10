@@ -1,0 +1,19 @@
+{
+  "branch": "cb_exact16",
+  "description": "Exact 16-Horizon Direct CatBoost GPU (min_lag=h for every day h=1..16: Day 1 gets lag_1, Day 2 gets lag_2!)",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ],
+  "iterations": 2200,
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 6.0,
+    "max_ctr_complexity": 2
+  }
+}

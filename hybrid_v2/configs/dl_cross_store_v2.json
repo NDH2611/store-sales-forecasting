@@ -1,0 +1,21 @@
+{
+  "branch": "dl_cross_store_v2",
+  "description": "Cross-Store Spatial Transformer v2 (54-store attention + YoY lag364 + transactions + oil + 450d history)",
+  "lookback": 56,
+  "horizon": 16,
+  "train_days": 450,
+  "stride": 1,
+  "d_model": 192,
+  "attn_heads": 6,
+  "attn_layers": 3,
+  "dropout": 0.15,
+  "epochs": 22,
+  "batch_size": 64,
+  "learning_rate": 0.0012,
+  "weight_decay": 0.0002,
+  "anchor_decay": 0.55,
+  "recency_half_life_days": 180.0,
+  "zero_window_days": 28,
+  "oof_seeds": [42, 102],
+  "final_seeds": [42, 102, 202, 302, 402]
+}

@@ -1,0 +1,26 @@
+{
+  "branch": "dl_plr_exact16_mse",
+  "arch": "plr_swiglu",
+  "description": "Exact-16 Periodic-Embedding (PLR) + SwiGLU ResNet with Exact MSE Loss (zero Huber bias, FP16 AMP, 141 v5 features)",
+  "is_residual": false,
+  "history_start": "2014-01-01",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "width": 320,
+  "n_blocks": 4,
+  "plr_freqs": 8,
+  "plr_sigma": 0.5,
+  "dropout": 0.15,
+  "epochs": 11,
+  "batch_size": 4096,
+  "learning_rate": 0.0018,
+  "weight_decay": 0.0001,
+  "seeds": [42, 2024],
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ]
+}

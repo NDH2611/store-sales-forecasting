@@ -1,0 +1,24 @@
+{
+  "branch": "lgb_exact16_v3",
+  "description": "FULL 2016-2017 Exact-16 LightGBM v3 (pred_log_tx + sf_dow_te + EWM + Store 18/25/52 fixed + full_bag_blend=0.85!)",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ],
+  "n_estimators": 2400,
+  "params": {
+    "learning_rate": 0.035,
+    "num_leaves": 111,
+    "min_child_samples": 40,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.70,
+    "reg_alpha": 1.5,
+    "reg_lambda": 6.0
+  }
+}

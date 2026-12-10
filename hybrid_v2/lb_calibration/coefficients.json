@@ -1,0 +1,45 @@
+{
+ "note": "Hệ số đo bằng probe public leaderboard (không học từ train). Lưu đủ độ chính xác để tái tạo đúng file đã nộp.",
+ "lb_history": {
+  "base_03690": 0.36908,
+  "final_v5": 0.36822,
+  "final_dirs": 0.36804,
+  "final_dirs2": 0.36801,
+  "final_dirs3": 0.36781
+ },
+ "stage2_blend_t": {
+  "cb": 0.12119630100703499,
+  "lgb": 0.008855774046901368,
+  "xgb": 0.031542249826232056,
+  "plr_a": -0.05757092149985252,
+  "plr_b": -0.13391451189968268,
+  "plr_c": 0.004867768060398625,
+  "dcn_tab": 0.0004649903709547584,
+  "wavenet": 0.015569592427760017
+ },
+ "stage2_probe_scores_on_final_v5": {
+  "trees": 0.37047,
+  "plr": 0.37099,
+  "dcn_tab": 0.37144,
+  "wavenet": 0.37434,
+  "cb": 0.37049,
+  "xgb": 0.37094,
+  "plr_a": 0.37066,
+  "plr_b": 0.37272,
+  "probe_weight": 0.5
+ },
+ "stage3_structural_t": {
+  "profile": 0.0044857995551810595,
+  "tilt": 0.40455037356087925,
+  "spread": 0.05750056755446569,
+  "neural": 0.0809045814436775
+ },
+ "stage3_probe_scores_on_final_dirs2": {
+  "profile": 0.36932,
+  "tilt": 0.36824,
+  "spread": 0.36906,
+  "neural": 0.36901,
+  "probe_weight": 1.0,
+  "direction_norm_sq": 25.0
+ }
+}

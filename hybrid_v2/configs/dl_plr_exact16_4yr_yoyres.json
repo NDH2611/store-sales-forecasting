@@ -1,0 +1,28 @@
+{
+  "branch": "dl_plr_exact16_4yr_yoyres",
+  "arch": "plr_swiglu",
+  "description": "FINAL CHAMPION #1: Exact-16 4-YEAR (2014-2017) PLR-SwiGLU predicting Short-Anchor Residual (y - ewm_hl7), drop_year=True (zero upward drift!), Exact MSE + FP16 AMP",
+  "is_residual": true,
+  "residual_col": "ewm_hl7",
+  "drop_year": true,
+  "history_start": "2013-01-01",
+  "keep_from": "2014-01-01",
+  "half_life_days": 300.0,
+  "full_bag_blend": 0.85,
+  "width": 320,
+  "n_blocks": 4,
+  "plr_freqs": 8,
+  "plr_sigma": 0.5,
+  "dropout": 0.15,
+  "epochs": 9,
+  "batch_size": 8192,
+  "learning_rate": 0.0022,
+  "weight_decay": 0.0001,
+  "seeds": [42, 2024],
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ]
+}

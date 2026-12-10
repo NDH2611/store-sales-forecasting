@@ -1,0 +1,27 @@
+{
+  "branch": "lgb_exact16_v6_4yr_yoyres",
+  "description": "ZERO-GPU Kaggle CPU: 4-YEAR (2014-2017) Exact-16 LightGBM Short-Anchor Residual (y - ewm_hl7) on 151 Feature v6!",
+  "is_residual": true,
+  "residual_col": "ewm_hl7",
+  "history_start": "2013-01-01",
+  "keep_from": "2014-01-01",
+  "half_life_days": 300.0,
+  "full_bag_blend": 0.85,
+  "horizon_buckets": [
+    [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4],
+    [5, 5, 5], [6, 6, 6], [7, 7, 7], [8, 8, 8],
+    [9, 9, 9], [10, 10, 10], [11, 11, 11], [12, 12, 12],
+    [13, 13, 13], [14, 14, 14], [15, 15, 15], [16, 16, 16]
+  ],
+  "n_estimators": 2400,
+  "params": {
+    "learning_rate": 0.04,
+    "num_leaves": 95,
+    "min_child_samples": 45,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.68,
+    "reg_alpha": 1.0,
+    "reg_lambda": 6.0
+  }
+}

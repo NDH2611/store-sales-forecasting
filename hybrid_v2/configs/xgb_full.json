@@ -1,0 +1,18 @@
+{
+  "branch": "xgb_full",
+  "description": "XGBoost CUDA Hist Depth-Wise Trees for tree-structure diversity",
+  "min_lag": 16,
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.60,
+  "seeds": [42],
+  "n_estimators": 2500,
+  "params": {
+    "learning_rate": 0.035,
+    "max_depth": 7,
+    "min_child_weight": 30,
+    "subsample": 0.8,
+    "colsample_bytree": 0.75,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0
+  }
+}

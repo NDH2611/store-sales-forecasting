@@ -1,0 +1,25 @@
+{
+  "branch": "lgb_wow_cluster",
+  "oof_rmsle": 0.3874262869358063,
+  "folds": [
+    {
+      "fold": 1,
+      "rmsle": 0.3815973404670946
+    },
+    {
+      "fold": 2,
+      "rmsle": 0.37222477858474307
+    },
+    {
+      "fold": 3,
+      "rmsle": 0.3949943668521728
+    },
+    {
+      "fold": 4,
+      "rmsle": 0.40026015245404356
+    }
+  ],
+  "median_best_iter": 897,
+  "use_gpu": false,
+  "elapsed_sec": 1453.1
+}

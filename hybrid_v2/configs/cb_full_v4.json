@@ -1,0 +1,15 @@
+{
+  "branch": "cb_full_v4",
+  "description": "Global min_lag=16 CatBoost GPU v4 (132 features incl. Croston + Store 18/25/52 fix + 2 seeds — replaces stale 26.7% cb_full!)",
+  "history_start": "2015-01-01",
+  "keep_from": "2016-01-01",
+  "half_life_days": 240.0,
+  "full_bag_blend": 0.85,
+  "iterations": 3200,
+  "seeds": [42, 2024],
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 6.0
+  }
+}
