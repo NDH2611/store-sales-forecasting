@@ -15,3 +15,8 @@ outputs/*
 *.zip
 .DS_Store
 *.egg-info/
+
+# Python virtual environments
+.venv/
+.venv-*/
+venv/

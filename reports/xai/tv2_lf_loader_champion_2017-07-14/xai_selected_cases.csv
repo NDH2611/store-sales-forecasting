@@ -1,0 +1,4 @@
+case,selection_reason,date,store_nbr,family,horizon,actual_sales,validation_prediction_sales,absolute_error_sales,error_direction,base_value_log1p,shap_sum_log1p,model_raw_prediction_log1p,shap_max_abs_additivity_error
+typical,closest sampled error to median,2017-07-25,27,PREPARED FOODS,11,70.274,64.89300272646452,5.380997273535485,underprediction,3.450673063303847,0.7373591923920529,4.188032255695902,2.6645352591003757e-15
+promotion,positive promo_log with largest absolute SHAP,2017-07-20,52,GROCERY I,6,4902.0,4886.141128819876,15.85887118012397,underprediction,3.450673063303847,5.04368971196551,8.494362775269362,5.329070518200751e-15
+large_error,largest remaining absolute sales error,2017-07-25,49,PRODUCE,11,5380.885,6638.789571569536,1257.9045715695356,overprediction,3.450673063303847,5.350162487635789,8.800835550939624,1.2434497875801753e-14

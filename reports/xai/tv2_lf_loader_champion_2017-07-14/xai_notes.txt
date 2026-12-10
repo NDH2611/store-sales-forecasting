@@ -1,0 +1,1 @@
+Tree SHAP explains raw LightGBM output on the log1p(sales) scale, before expm1 and pipeline postprocessing. Global results use a fixed-seed sample of validation rows. Local cases are selected from saved validation outcomes and joined by date/store_nbr/family. Associations explain this model, not causal effects.
