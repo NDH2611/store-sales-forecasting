@@ -46,7 +46,8 @@ def main():
     if args.model == "baseline":
         prediction = seasonal_naive(panel, cutoff, config["horizon"])
     else:
-        from .models import fit_lightgbm, fit_lstm
+        from .lstm import fit_lstm
+        from .models import fit_lightgbm
         trainer = fit_lightgbm if args.model == "lightgbm" else fit_lstm
         prediction = trainer(panel, cutoff, config, args.out)
     if not np.isfinite(prediction).all():

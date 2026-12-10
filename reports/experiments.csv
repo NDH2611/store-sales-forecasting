@@ -1,1 +1,24 @@
 run_id,git_sha,model,config,cutoff,seed,rmsle,mae,train_seconds,kaggle_version,kaggle_score,notes
+lstm_base_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_base.json,2017-06-12,42,0.4211224568206386,81.80819095487783,505.7420784999995,,,E2 baseline LSTM starter full (CPU total_seconds)
+lstm_base_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_base.json,2017-06-28,42,0.413658356396455,86.59667028392663,401.2247682000016,,,E2 baseline LSTM starter full (CPU total_seconds)
+lstm_base_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_base.json,2017-07-14,42,0.4356492245950308,90.76833818447724,206.49937510000012,,,E2 baseline LSTM starter full (CPU total_seconds)
+lstm_lb28_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_lb28.json,2017-06-12,42,0.4238294154328043,85.53943588306258,130.03317779999998,,,E5 lookback=28 epochs=10 inner_val
+lstm_lb28_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_lb28.json,2017-06-28,42,0.417016826302985,98.62132591785696,124.4443910000009,,,E5 lookback=28 epochs=10 inner_val
+lstm_lb28_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_lb28.json,2017-07-14,42,0.4394210040186175,93.99853216648542,698.1154975999998,,,E5 lookback=28 epochs=10 inner_val
+lstm_ep5_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep5.json,2017-06-12,42,0.4377218725426286,116.02032700695706,756.3336098,,,E6 lookback=56 epochs=5 inner_val
+lstm_ep5_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep5.json,2017-06-28,42,0.4302567018498393,101.22797074190538,607.7288970000009,,,E6 lookback=56 epochs=5 inner_val
+lstm_ep5_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep5.json,2017-07-14,42,0.4434899950733335,99.96014490540652,136.08694990000004,,,E6 lookback=56 epochs=5 inner_val
+lstm_ep10_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep10.json,2017-06-12,42,0.4240996081026854,81.90863291665816,245.37766179999744,,,E5/E6 lookback=56 epochs=10 inner_val
+lstm_ep10_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep10.json,2017-06-28,42,0.4167426303892603,97.56867963703196,221.9071848000021,,,E5/E6 lookback=56 epochs=10 inner_val
+lstm_ep10_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep10.json,2017-07-14,42,0.440983753560664,102.87616181954448,221.99682680000117,,,E5/E6 lookback=56 epochs=10 inner_val
+lstm_ep20_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep20.json,2017-06-12,42,0.4158767375818731,77.9198809842589,878.6391750000003,,,E6 lookback=56 epochs=20 inner_val
+lstm_ep20_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep20.json,2017-06-28,42,0.405908576557862,79.43095118401092,1178.870117399998,,,E6 lookback=56 epochs=20 inner_val
+lstm_ep20_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_ep20.json,2017-07-14,42,0.4717550513253731,98.06756425576606,499.290803099997,,,E6 lookback=56 epochs=20 inner_val
+base_f3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,baseline,configs/default.json,2017-07-14,42,0.4426829234628425,65.1357243107443,11.256370900002366,,,Seasonal Naive baseline fold 3 verification
+base_fold1,673cfffdefd37d8a46b087c9e9a531b1591f7c10,baseline,configs/default.json,2017-06-12,42,0.4447194560072794,68.05984128849003,13.258150599998771,,,E0 Seasonal Naive baseline fold 1
+base_fold2,673cfffdefd37d8a46b087c9e9a531b1591f7c10,baseline,configs/default.json,2017-06-28,42,0.4245153020796369,65.21109766904567,10.466266299998097,,,E0 Seasonal Naive baseline fold 2
+base_fold3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,baseline,configs/default.json,2017-07-14,42,0.4426829234628425,65.1357243107443,12.711683900000935,,,E0 Seasonal Naive baseline fold 3
+lstm_base_f3,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_base.json,2017-07-14,42,0.43564922459503086,90.76833818447724,208.53960490000463,,,LSTM baseline fold 3 verification (inner_val=false)
+lstm_final,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/lstm_base.json,2017-08-15,42,,,204.62167550000595,,,Final refit to 2017-08-15 for submission.csv (inner_val=false)
+lstm_smoke,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/smoke.json,2017-07-14,42,1.1626020790025,288.6192289148814,36.376050800001394,,,Smoke test LSTM fold 3
+lstm_smoke_run,673cfffdefd37d8a46b087c9e9a531b1591f7c10,lstm,configs/smoke.json,2017-07-14,42,1.5461637925894975,362.86188241256104,34.56324609999865,,,Smoke test LSTM fold 3 before submission

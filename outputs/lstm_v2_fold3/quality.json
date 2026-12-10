@@ -1,0 +1,14 @@
+{
+  "train_rows": 3000888,
+  "test_rows": 28512,
+  "series": 1782,
+  "train_start": "2013-01-01",
+  "train_end": "2017-08-15",
+  "test_start": "2017-08-16",
+  "test_end": "2017-08-31",
+  "missing_train_grid_cells": 7128,
+  "missing_promotion_grid_cells": 7128,
+  "zero_sales_fraction_observed": 0.3129506999261552,
+  "policy": "Missing history: 0 plus observed flag; missing targets excluded, not imputed.",
+  "auxiliary_policy": "Starter uses stores/promotion/calendar. Holiday/oil/transactions pending experiments."
+}
