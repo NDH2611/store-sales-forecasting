@@ -17,8 +17,7 @@ Hệ thống Hybrid v2 kết hợp **4 trụ cột mô hình khác nhau về b�
 | **Hybrid v2 Clean Champion** | **Ensemble gốc (thuần train/OOF)** | **`artifacts/base_03690.csv`** | **`0.36908`** | **Thuần train/OOF (artifact cố định)** |
 | **Hậu xử lý Giai đoạn 1** | `lb_calibration` Stage 1 (`final_v5`) | `outputs/final_v5.csv` | `0.36822` | Hậu xử lý tùy chọn (public-LB probe) |
 | **Hậu xử lý Giai đoạn 2** | `lb_calibration` Stage 2 (`final_dirs2`) | `hybrid_v2/lb_calibration/expected/final_dirs2.csv` | `0.36801` | Hậu xử lý tùy chọn (public-LB probe) |
-| **Hậu xử lý Giai đoạn 3** | `lb_calibration` Stage 3 (`final_dirs3`) | `outputs/final_dirs3.csv` | `0.36781` | Hậu xử lý tùy chọn (public-LB probe) |
-| **Submission cuối cùng đã nộp** | **`lb_calibration` Stage 4 (`final_dirs4`: `quad/tilt_food/weekend/ends`)** | **`outputs/submission.csv` (= `outputs/final_dirs4.csv`)** | **`0.36775`** | **Hậu xử lý tùy chọn (mặc định TẮT)** |
+| **Submission cuối cùng đã nộp** | **`lb_calibration` Stage 3 (`final_dirs3`)** | **`outputs/submission.csv` (= `outputs/final_dirs3.csv`)** | **`0.36781`** | **Hậu xử lý tùy chọn (mặc định TẮT)** |
 
 ---
 
