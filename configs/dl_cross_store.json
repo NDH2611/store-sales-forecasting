@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "horizon": 16,
+  "lookback": 56,
+  "train_days": 210,
+  "stride": 1,
+  "feature_set": "full",
+  "lightgbm": {"n_estimators": 300, "learning_rate": 0.05, "num_leaves": 31, "n_jobs": 2},
+  "lstm": {
+    "encoder_type": "cross_store",
+    "d_model": 128,
+    "attn_heads": 4,
+    "attn_layers": 2,
+    "epochs": 18,
+    "batch_size": 64,
+    "learning_rate": 0.0015,
+    "inner_val": false,
+    "use_holiday": true,
+    "use_payday": true,
+    "static_embeddings": true,
+    "residual_anchor": true,
+    "anchor_decay": 0.55,
+    "recency_half_life_days": 150,
+    "dropout": 0.15,
+    "weight_decay": 0.0002,
+    "cosine_lr": true,
+    "zero_window_days": 28,
+    "seeds": [42, 102, 202, 302, 402]
+  }
+}

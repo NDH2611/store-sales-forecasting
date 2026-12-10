@@ -35,6 +35,7 @@ class Panel:
     train: pd.DataFrame
     test: pd.DataFrame
     quality: dict
+    data_dir: Path | None = None
 
     def position(self, date):
         return self.dates.get_loc(pd.Timestamp(date))
@@ -82,4 +83,5 @@ def load_panel(directory):
     }
     return Panel(dates, groups, sales, promo, static, names,
                  pd.factorize(meta.store_nbr, sort=True)[0],
-                 pd.factorize(meta.family, sort=True)[0], train, test, quality)
+                 pd.factorize(meta.family, sort=True)[0], train, test, quality,
+                 data_dir=directory)
